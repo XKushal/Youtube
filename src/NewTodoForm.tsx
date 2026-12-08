@@ -1,5 +1,5 @@
 import * as React from "react";
-import uuid from "uuid/v4";
+
 import './NewTodoForm.css';
 
 interface IProps{
@@ -15,7 +15,7 @@ class NewTodoForm extends React.Component<IProps, IState> {
         super(props);
         this.state = {
             task: "",
-            id: uuid(),
+            id: crypto.randomUUID(),
             completed: false
         }
         this.handleChange = this.handleChange.bind(this);
@@ -33,7 +33,7 @@ class NewTodoForm extends React.Component<IProps, IState> {
         this.props.createTodo(this.state.task, this.state.id);
         this.setState({
             task: "",
-            id: uuid()
+            id: crypto.randomUUID()
         })
     }
 
