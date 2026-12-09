@@ -1,3 +1,4 @@
+import { createTodoId } from './createTodoId';
 import * as React from "react";
 
 import './NewTodoForm.css';
@@ -15,7 +16,7 @@ class NewTodoForm extends React.Component<IProps, IState> {
         super(props);
         this.state = {
             task: "",
-            id: crypto.randomUUID(),
+            id: createTodoId(),
             completed: false
         }
         this.handleChange = this.handleChange.bind(this);
@@ -33,7 +34,7 @@ class NewTodoForm extends React.Component<IProps, IState> {
         this.props.createTodo(this.state.task, this.state.id);
         this.setState({
             task: "",
-            id: crypto.randomUUID()
+            id: createTodoId()
         })
     }
 
